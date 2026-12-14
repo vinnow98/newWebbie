@@ -1,0 +1,36 @@
+* {
+    box-sizing: border-box;
+  }
+
+
+:root{
+    --navbar-height: 5em;
+    --bar-width: 60px;
+    --bar-height: 8px;
+    --hamburger-gap:6px;
+    --clicked: black;
+    --unclicked:white;
+    --hamburger-margin:20px;
+    --animation-timing:200ms ease-in-out
+}
+
+html {
+    filter: brightness(1.5);
+    margin: 0;
+    min-height: 100vh;
+    font-size: 16px;
+    padding:0;
+    width: 100%;
+    /* this hides the x axis scroll bar for the hamburger menu! */
+    overflow-x: hidden;
+}
+
+#page-container {
+    margin:0;
+    flex:1;
+    padding-top: var(--navbar-height);
+}
+
+/* .active-flag  {
+    box-shadow: 0 0 8px 3px white;
+  } */

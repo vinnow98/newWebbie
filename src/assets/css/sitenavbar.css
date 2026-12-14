@@ -1,0 +1,236 @@
+.nav-bar-wrapper{
+    width: 100%;
+}
+
+.headerBar {
+    width: 100%;
+    height: var(--navbar-height);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.9);
+    text-decoration: none;
+    /* headerbar always stays at the top even when scrolled down */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9;
+}
+
+.leftBarContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: left;
+    margin: 1em;
+}
+.logoImage {
+    width: 3em;
+    height: 3em;
+}
+
+@media (max-width:1000px){
+    .leftBarContainer {
+        margin: 0;
+    }
+    .logoImage{
+        filter: brightness(1);
+    }
+}
+#Evinwoon {
+    margin: 0 0.5em;
+    display:flex;
+    width: 4em;
+    color: white;
+    font-size: 28px;
+    letter-spacing: 0.1em;
+    font-family: "DancingScript";
+    white-space: nowrap;
+}
+
+@media (max-width:1000px){
+    #Evinwoon{
+        font-size: 20px;
+        margin: 0;
+    }
+}
+
+
+
+.rightBarContainer {
+    margin-right: 2em;
+    display: flex;
+}
+
+.rightBarStuff {
+    display: flex;
+    flex-direction: row;
+    color: white;
+    align-items: center;
+    gap: 2em;
+}
+@media (max-width:1070px) {
+    .rightBarStuff{
+        display: none;
+    }
+    .translation{
+        margin-right: 4em;
+    }
+}
+
+.section {
+    display: flex;
+    align-items: center;
+    position: relative;
+    text-decoration: none;
+}
+
+.smallIcon {
+    width: 1.8em;
+    height: 1.8em;
+    background-color: white;
+    padding: 0.2em;
+    border-radius: 100%;
+}
+
+.iconTag {
+    font-size: 1.5em;
+    text-decoration: none;
+    color: rgb(221, 221, 221);
+    font-family: serif;
+}
+
+@media (max-width:1000px){
+    .iconTag{
+       margin-left: -1.2em;
+    }
+}
+
+.section:after {
+    content: "";
+    position: absolute;
+    background-image: linear-gradient(to right, rgb(0, 217, 255), rgb(0, 4, 255));
+    height: 2px;
+    width: 0%;
+    left: 0;
+    bottom: -2px;
+    transition: 0.3s;
+}
+
+.section:hover:after {
+    width: 100%;
+}
+
+.section:hover,
+.iconTag:hover {
+    text-shadow: 0 0 5px rgb(59, 210, 230), 0 0 12px rgb(59, 210, 230), 0 0 20px rgb(59, 210, 230);
+    color: yellow;
+}
+
+.translation{
+    display: flex;
+    gap: 0.5em;
+    margin-left: 1em;
+    margin: auto;
+}
+
+.translation img{
+    width: 2.5em;
+    height: 1.5em;
+    border-radius: 0;
+    margin:0em;
+}
+.translation img:hover{
+    border-radius: 40px; 
+}
+
+.active-flag {
+    box-shadow: 0 0 8px 3px white;
+  }
+
+/* :root{
+    --bar-width: 60px;
+    --bar-height: 8px;
+    --hamburger-gap:6px;
+    --clicked: black;
+    --unclicked:white;
+    --hamburger-margin:20px;
+    --animation-timing:200ms ease-in-out
+} */
+
+.hamburger-menu{
+display: flex;
+flex-direction: column;
+gap: var(--hamburger-gap);
+z-index: 10;
+position: fixed;
+top:var(--hamburger-margin);
+right:var(--hamburger-margin);
+cursor: pointer;
+}
+
+.hamburger-menu input,
+.hamburger-menu::before,
+.hamburger-menu::after{
+content: "";
+width: var(--bar-width);
+height: var(--bar-height);
+background-color: var(--unclicked);
+transition: var(--animation-timing);
+transform-origin: right;
+}
+
+.hamburger-menu input{
+   appearance: none;
+   margin: 0;
+}
+
+.hamburger-menu input:checked{
+    opacity: 0;
+    width: 0;
+}
+
+.hamburger-menu:has(input:checked)::before{
+    rotate: -45deg;
+    width:40px;
+}
+
+.hamburger-menu:has(input:checked)::after{
+    rotate: 45deg;
+    width:40px;
+}
+.sidebar nav {
+ display: flex;
+ flex-direction: column;
+ gap: 5em;
+align-items:center;
+font-size: 2vw;
+}
+.sidebar{
+transition: var(--animation-timing);
+transform:translate(100%);
+position: fixed;
+top: 0;
+right: 0;
+width: 26vw;
+padding-top: 6em;
+background-color: rgba(0,0,0);
+/* max-width: 10rem; */
+min-height: 100vh;
+z-index: 9;
+}
+
+.hamburger-menu:has(input:checked)+.sidebar{
+transform:translate(0%)
+}
+
+@media(min-width:1070px){
+    .hamburger-menu{
+        display: none;
+    }
+    .sidebar{
+        display: none;
+    }
+}
