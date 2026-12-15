@@ -62,7 +62,7 @@
   const { locale } = useI18n()
 
   const cvLink = ()=>
-    locale.value === 'nl'?'/files/ResumeNl.pdf': '/files/ResumeEng.pdf'
+    locale.value === 'nl'?'/files/Evin_CVNLVol': '/files/Evin_CVENVol'
 
   </script>
   
