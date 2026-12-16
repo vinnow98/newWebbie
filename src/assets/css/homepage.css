@@ -9,7 +9,7 @@ html,body{
     height: calc(100vh - var(--navbar-height));
     box-sizing: border-box;
     border-radius: 1.5em;
-    margin: var(--navbar-height) auto 0;
+    margin: var(--navbar-height) auto;
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -97,6 +97,7 @@ html,body{
     .layer1Container{
         display: flex;
         flex-direction: column;
+        height: auto;
     }
     .layer1Left{
         width: 70vw;

@@ -102,12 +102,6 @@
     font-family: serif;
 }
 
-@media (max-width:1000px){
-    .iconTag{
-       margin-left: -1.2em;
-    }
-}
-
 .section:after {
     content: "";
     position: absolute;

@@ -32,7 +32,7 @@
         </div>
       </div>
   
-      <!-- <div class="layer4">
+      <div class="layer4">
         <div class="layer4Bg">
           <div class="layer4Content">
             <div class="layer4Text">
@@ -50,7 +50,7 @@
             </div>
           </div>
         </div>
-      </div> -->
+      </div>
   
       <SiteFooter />
     </body>
@@ -62,7 +62,7 @@
   const { locale } = useI18n()
 
   const cvLink = ()=>
-    locale.value === 'nl'?'/files/Evin_CVNLVol.pdf': '/files/Evin_CVENVol,pdf'
+    locale.value === 'nl'?'/files/Evin_CVNLVol.pdf': '/files/Evin_CVENVol.pdf'
 
   </script>
   

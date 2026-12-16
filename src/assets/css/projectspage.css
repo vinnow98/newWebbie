@@ -12,7 +12,6 @@
     width:fit-content;
     margin: var(--navbar-height) 8rem;
     padding: 2vw;
-    position:absolute;
     z-index:1;
     pointer-events: none;
     border-radius: 20px;
