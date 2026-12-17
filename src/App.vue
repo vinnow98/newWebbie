@@ -3,16 +3,17 @@
     <SiteNavBar />
       <div id="page-container">
         <router-view />
+        <!-- <ChatBot/> -->
       </div>
   </div>
 </template>
 
 <script setup>
   import SiteNavBar from '@/components/SiteNavBar.vue';
+  // import ChatBot from '@/components/ChatBot.vue'
   import {watchEffect} from 'vue'
   import {useRoute} from 'vue-router'
   import { useI18n } from 'vue-i18n'
-
 
   const { t } = useI18n()
   const route = useRoute()
