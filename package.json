@@ -25,7 +25,8 @@
     "@vue/cli-service": "~5.0.0",
     "eslint": "^7.32.0",
     "eslint-plugin-vue": "^8.0.3",
-    "unplugin-vue-define-options": "^3.0.0-beta.15"
+    "unplugin-vue-define-options": "^3.0.0-beta.15",
+    "wrangler": "^4.176.1"
   },
   "eslintConfig": {
     "root": true,

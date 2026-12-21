@@ -6,9 +6,12 @@
                     <span>Ask about Evin!</span>
                     <button class="closeBtn" @click="isOpen=false">X</button>
                 </div>
-                <div class="chatMessages">
+                <div class="chatMessages" ref="chatMessages">
                     <div v-for="(msg,i) in messages" :key="i" class="chatMessage" :class="msg.role">
                     {{ msg.welcomeMessage? $t(msg.welcomeMessage):msg.content }}
+                    </div>
+                    <div class="chatMessage assistant" v-if="isLoading">
+                        ...
                     </div>
                 </div>
                 <div class="chatInputRow">
@@ -16,7 +19,7 @@
                     class="chatInput"
                     placeholder="Type your question..."
                     @keyup.enter="send"/>
-                    <button class="sendBtn" @click="send">Send</button>
+                    <button class="sendBtn" @click="send" :disabled="isLoading">Send</button>
                 </div>
             </div>
         </div>
@@ -26,20 +29,16 @@
 </template>
 
 <script setup>
-    import {ref} from 'vue'
-    // import { useI18n } from 'vue-i18n'
+    import {ref,nextTick} from 'vue'
     const isOpen = ref(false)
     const draft = ref('')
     const isLoading = ref(false)
-    // const {t} = useI18n()
+    const chatMessages = ref(null)
+    const WORKER_URL =  'https://chatbot-worker.evinwoon.workers.dev'
 
     const messages = ref(
         [{
             role:'assistant', welcomeMessage:'ChatBot.welcomeMessage'
-        },{
-            role:'user', content:"Hi! im Evin's AI assistant. Ask me anything about himajengjanjgnajngjkajkdgbakjdgbkjakjgakjdgjkadbgkjabdkjgbajejfu!"
-        },{
-            role:'assistant', content:"Hi! im Evin's AI assistant. Ask me anything about himajengjanjgnajngjkajkdgbakjdgbkjakjgakjdgjkadbgkjabdkjgbajejfu!"
         }]
     )
 
@@ -50,10 +49,34 @@
             messages.value.push({role:"user", content:text})
             draft.value = ''
             isLoading.value=true
+            scrollToBottom()
 
-            await new Promise((resolve)=>setTimeout(resolve,800))
-            messages.value.push({role:"assistant", content:"placeholder"})
-            isLoading.value=false
+            try{
+                const res = await fetch(WORKER_URL,{
+                    method: "POST",
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text }),
+                })
+                const data = await res.json()
+                messages.value.push({
+                    role:"assistant",
+                    content:data.reply
+                })
+
+            } catch (err){
+                messages.value.push({
+                    role:"assistant",
+                    content:"Sorry! Something went wrong."
+                })
+            }finally{
+                isLoading.value = false
+                scrollToBottom()
+            }
+        }
+
+        async function scrollToBottom() {
+            await nextTick()
+            chatMessages.value.scrollTop = chatMessages.value.scrollHeight
         }
 
         
@@ -74,6 +97,7 @@
     width: 3.5rem;
     height: 3.5rem;
     border-radius: 50%;
+    border: 0.15em solid black;
     background: rgb(248, 53, 53);
     box-shadow: 2px 2px 5px black;
     color: white;
@@ -82,12 +106,15 @@
 }
 
 .chatPanel{
-    height: min(30rem,70vh);
-    width: min(22rem,calc(100vw - 3rem));
     display: flex;
     flex-direction: column;
+    height: min(30rem,70vh);
+    width: min(22rem,calc(100vw - 3rem));
     background: rgba(0, 0, 0, 0.9);
     color: white;
+    border-radius: 1rem;
+    box-shadow: 0 0 1.5em rgb(69, 69, 69);
+    overflow: hidden;
 }
 
 .chatHeader{
