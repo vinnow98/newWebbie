@@ -1,17 +1,3 @@
-<script setup>
-    import {ref} from 'vue'
-    const isOpen = ref(false)
-
-    const messages = ref(
-        [{
-            role:'assistant', content:"Hi! im Evin's AI assistant. Ask me anything about himajengjanjgnajngjkajkdgbakjdgbkjakjgakjdgjkadbgkjabdkjgbajejfu!"
-        },{
-            role:'user', content:"Hi! im Evin's AI assistant. Ask me anything about himajengjanjgnajngjkajkdgbakjdgbkjakjgakjdgjkadbgkjabdkjgbajejfu!"
-        },{
-            role:'assistant', content:"Hi! im Evin's AI assistant. Ask me anything about himajengjanjgnajngjkajkdgbakjdgbkjakjgakjdgjkadbgkjabdkjgbajejfu!"
-        }]
-    )
-</script>
 <template>
     <div class="chatbot">
         <div v-if="isOpen"> 
@@ -22,8 +8,15 @@
                 </div>
                 <div class="chatMessages">
                     <div v-for="(msg,i) in messages" :key="i" class="chatMessage" :class="msg.role">
-                    {{ msg.content }}
+                    {{ msg.welcomeMessage? $t(msg.welcomeMessage):msg.content }}
                     </div>
+                </div>
+                <div class="chatInputRow">
+                    <input v-model="draft"
+                    class="chatInput"
+                    placeholder="Type your question..."
+                    @keyup.enter="send"/>
+                    <button class="sendBtn" @click="send">Send</button>
                 </div>
             </div>
         </div>
@@ -31,6 +24,40 @@
     </div>
 
 </template>
+
+<script setup>
+    import {ref} from 'vue'
+    // import { useI18n } from 'vue-i18n'
+    const isOpen = ref(false)
+    const draft = ref('')
+    const isLoading = ref(false)
+    // const {t} = useI18n()
+
+    const messages = ref(
+        [{
+            role:'assistant', welcomeMessage:'ChatBot.welcomeMessage'
+        },{
+            role:'user', content:"Hi! im Evin's AI assistant. Ask me anything about himajengjanjgnajngjkajkdgbakjdgbkjakjgakjdgjkadbgkjabdkjgbajejfu!"
+        },{
+            role:'assistant', content:"Hi! im Evin's AI assistant. Ask me anything about himajengjanjgnajngjkajkdgbakjdgbkjakjgakjdgjkadbgkjabdkjgbajejfu!"
+        }]
+    )
+
+        async function send(){
+            const text = draft.value.trim()
+            if (!text || isLoading.value) return
+
+            messages.value.push({role:"user", content:text})
+            draft.value = ''
+            isLoading.value=true
+
+            await new Promise((resolve)=>setTimeout(resolve,800))
+            messages.value.push({role:"assistant", content:"placeholder"})
+            isLoading.value=false
+        }
+
+        
+</script>
 
 
 
@@ -101,7 +128,30 @@
 
 .chatMessage.user{
     align-self: flex-end;
-    background: rgba(60,132,206,0.8);
+    background: #3c84cecc;
+}
+
+.chatInputRow {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2); 
+}
+
+.chatInput {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem 0.75rem;
+    border-radius: 1rem;
+    border: none;
+    font-size: 1rem;
+}
+
+.sendBtn {
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    border: none;
+    cursor: pointer;
 }
 
 </style>

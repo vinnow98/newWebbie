@@ -23,6 +23,9 @@
     "contactSubtext": "Wees alsjeblieft aardig tegen mijn secretaresse, want 1. hij is een vrijwilliger en 2. nou ja... hij ben ik.",
     "contactButton": "Contact!"
   },
+  "ChatBot": {
+    "welcomeMessage": "Hoi! Ik ben Evins AI-assistent. Stel me gerust al je vragen over hem!"
+  },
   "SiteNavBar": {
     "music": "Muziek",
     "cooking": "Koken",

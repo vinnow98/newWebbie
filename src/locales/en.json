@@ -23,6 +23,9 @@
     "contactSubtext": "Please be nice to my secretary because 1. he's a volunteer and 2. well .... he's me.",
     "contactButton": "Contact!"
   },
+  "ChatBot": {
+    "welcomeMessage": "Hi! im Evin's AI assistant. Ask me anything about him!"
+  },
   "SiteNavBar": {
     "music": "Music",
     "cooking": "Cooking",
