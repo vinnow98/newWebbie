@@ -34,7 +34,7 @@
     const draft = ref('')
     const isLoading = ref(false)
     const chatMessages = ref(null)
-    const WORKER_URL =  'https://chatbot-worker.evinwoon.workers.dev'
+    const WORKER_URL =  process.env.VUE_APP_WORKER_URL
 
     const messages = ref(
         [{
@@ -55,7 +55,7 @@
                 const res = await fetch(WORKER_URL,{
                     method: "POST",
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message: text }),
+                    body: JSON.stringify({ messages: messages.value }),
                 })
                 const data = await res.json()
                 messages.value.push({
