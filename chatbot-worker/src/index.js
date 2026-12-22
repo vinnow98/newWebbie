@@ -14,7 +14,22 @@ export default {
     }
 
     try {
-      const { message } = await request.json();
+      const { messages } = await request.json();
+
+      if (!Array.isArray(messages)) {
+        return Response.json(
+          { reply: "Bad request" },
+          { status: 400, headers: cors },
+        );
+      }
+
+      const history = messages
+        .filter((m) => m.role == "user" || m.role == "assistant")
+        .slice(-10)
+        .map((m) => ({
+          role: m.role,
+          content: String(m.content.slice(0, 2000)),
+        }));
 
       const client = new OpenAI({
         apiKey: env.GROQ_API_KEY,
@@ -24,7 +39,7 @@ export default {
       const response = await client.responses.create({
         model: "openai/gpt-oss-120b",
         instructions: prompt,
-        input: message,
+        input: history,
       });
       console.log(response)
       return Response.json({ reply: response.output_text }, { headers: cors });
