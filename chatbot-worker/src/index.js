@@ -1,14 +1,28 @@
 import OpenAI from "openai";
 import prompt from "./prompt.js";
 
-const cors = {
-  "Access-Control-Allow-Origin": "evinwoon.com",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
-};
+// const cors = {
+//   "Access-Control-Allow-Origin": "evinwoon.com",
+//   "Access-Control-Allow-Methods": "POST, OPTIONS",
+//   "Access-Control-Allow-Headers": "Content-Type",
+// };
+const allowedOrigins = ["https://evinwoon.com", "http://localhost:8080","https://www.evinwoon.com"]
+
+function corsHeaders(request) {
+  const origin = request.headers.get("Origin");
+  return {
+    "Access-Control-Allow-Origin": allowedOrigins.includes(origin)
+      ? origin
+      : allowedOrigins[0],
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    Vary: "Origin",
+  };
+}
 
 export default {
   async fetch(request, env, ctx) {
+    const cors = corsHeaders(request);
     if (request.method === "OPTIONS") {
       return new Response(null, { headers: cors });
     }
@@ -28,7 +42,7 @@ export default {
         .slice(-10)
         .map((m) => ({
           role: m.role,
-          content: String(m.content.slice(0, 2000)),
+          content: String(m.content).slice(0, 2000),
         }));
 
       const client = new OpenAI({
